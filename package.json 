@@ -1,0 +1,19 @@
+
+{
+  "name": "itf-taekwondo-management",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ITF Taekwondo Student and Academy Management System",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^12.7.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}
