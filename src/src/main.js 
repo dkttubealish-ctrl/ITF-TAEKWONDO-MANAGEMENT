@@ -1,0 +1,152 @@
+
+import './style.css';
+
+import {
+    academyInfo,
+    getDashboardStatistics
+} from './data/mockData.js';
+
+const app = document.getElementById('app');
+
+const statistics = getDashboardStatistics();
+
+function renderDashboard() {
+    app.innerHTML = `
+        <div class="app-layout">
+
+            <aside class="sidebar">
+                <div class="brand">
+                    <h2>ITF <span>TKD</span></h2>
+                    <p>Management System</p>
+                </div>
+
+                <nav>
+                    <button class="active">Dashboard</button>
+                    <button>Students</button>
+                    <button>Instructors</button>
+                    <button>Attendance</button>
+                    <button>Payments</button>
+                    <button>Belt Grading</button>
+                    <button>Training</button>
+                    <button>Reports</button>
+                    <button>Settings</button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    ITF Taekwondo Academy
+                </div>
+            </aside>
+
+            <main class="main-content">
+
+                <header class="topbar">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Welcome to your management system</p>
+                    </div>
+
+                    <div class="admin-profile">
+                        <span>Administrator</span>
+                        <div class="avatar">A</div>
+                    </div>
+                </header>
+
+                <section class="welcome-banner">
+                    <div>
+                        <p>ACADEMY MANAGEMENT</p>
+                        <h1>Welcome to ${academyInfo.name}</h1>
+                        <span>Manage your academy efficiently.</span>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Students</p>
+                        <h2>${statistics.totalStudents}</h2>
+                        <span>Registered students</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Active Students</p>
+                        <h2>${statistics.activeStudents}</h2>
+                        <span>Currently active</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Instructors</p>
+                        <h2>${statistics.totalInstructors}</h2>
+                        <span>Registered instructors</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Present Today</p>
+                        <h2>${statistics.presentToday}</h2>
+                        <span>Attendance records</span>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-bottom">
+
+                    <div class="dashboard-panel">
+                        <h3>Academy Overview</h3>
+
+                        <div class="overview-item">
+                            <span>Academy</span>
+                            <strong>${academyInfo.name}</strong>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Organization</span>
+                            <strong>${academyInfo.organization}</strong>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Location</span>
+                            <strong>${academyInfo.location}</strong>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Paid Revenue</span>
+                            <strong>${statistics.totalPayments.toLocaleString()} ETB</strong>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <h3>Quick Actions</h3>
+
+                        <button class="quick-action">
+                            + Register Student
+                        </button>
+
+                        <button class="quick-action">
+                            + Add Instructor
+                        </button>
+
+                        <button class="quick-action">
+                            + Record Attendance
+                        </button>
+
+                        <button class="quick-action">
+                            + Record Payment
+                        </button>
+                    </div>
+
+                </section>
+
+                <footer>
+                    ITF Taekwondo Management System
+                    <span>Version 1.0.0</span>
+                </footer>
+
+            </main>
+        </div>
+    `;
+}
+
+if (app) {
+    renderDashboard();
+} else {
+    console.error('Application root element not found.');
+}
